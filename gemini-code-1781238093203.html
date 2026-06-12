@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>윤효빈 | Blog Portfolio</title>
+    <style>
+        /* ==========================================================================
+           1. DESIGN SYSTEM & VARIABLES (디자인 시스템 변수 정의)
+           ========================================================================== */
+        :root {
+            /* 네이버 블로그 특유의 시그니처 초록 + 미니멀 화이트/그레이 */
+            --point-green: #03C75A;      /* 네이버 대표 초록 */
+            --point-green-dark: #009A3E; /* 딥한 초록 포인트 */
+            --point-green-light: #EAF9F1;/* 연한 초록 서브 배경 */
+            
+            --bg-main: #F4F6F5;          /* 블로그 기본 바탕 그레이 */
+            --bg-card: #FFFFFF;          /* 순백색 카드 배경 */
+            
+            --text-main: #1E1E1E;        /* 본문 및 제목 차콜 블랙 */
+            --text-sub: #555555;         /* 부제목 및 서브 텍스트 */
+            --text-muted: #959595;       /* 캡션 및 흐린 영역 */
+            
+            --border-subtle: #E3E7E5;    /* 정갈한 네이버형 경계선 색상 */
+            --border-accent: #03C75A;    /* 호버 시 강조용 선색 */
+            
+            --shadow-sm: 0 2px 12px rgba(3, 199, 90, 0.03);
+            --shadow-md: 0 10px 35px rgba(0, 0, 0, 0.05);
+            --shadow-hover: 0 16px 40px rgba(3, 199, 90, 0.08);
+            
+            --font-base: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+            --transition-main: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* ==========================================================================
+           2. BASE RESET (기본 스타일 초기화)
+           ========================================================================== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-family: var(--font-base);
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            letter-spacing: -0.02em;
+            line-height: 1.6;
+        }
+
+        /* 스크롤바 맞춤 커스텀 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-main);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--text-muted);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--point-green);
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* ==========================================================================
+           3. BLOG HEADER (블로그 상단 글로벌 내비게이션 바)
+           ========================================================================== */
+        .blog-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 75px;
+            background-color: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 48px;
+            z-index: 1000;
+            transition: var(--transition-main);
+        }
+
+        .blog-header.scrolled {
+            height: 60px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+        }
+
+        .blog-logo {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+        }
+
+        .blog-logo span {
+            color: var(--point-green);
+        }
+
+        .blog-menu ul {
+            display: flex;
+            list-style: none;
+            gap: 32px;
+        }
+
+        .blog-menu a {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-sub);
+            position: relative;
+            padding: 6px 0;
+            transition: var(--transition-main);
+        }
+
+        .blog-menu a:hover,
+        .blog-menu a.active {
+            color: var(--point-green);
+        }
+
+        .blog-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--point-green);
+            transition: var(--transition-main);
+        }
+
+        .blog-menu a.active::after {
+            width: 100%;
+        }
+
+        /* ==========================================================================
+           4. HERO SECTION (그라데이션 빛 & 파티클이 포함된 메인 첫 화면)
+           ========================================================================== */
+        .hero-section {
+            height: 100vh;
+            width: 100%;
+            position: relative;
+            background: linear-gradient(135deg, #FFFFFF 0%, #F1FAF5 50%, #E3F5EC 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        /* 움직이는 은은한 배경 광원 데코 */
+        .hero-light-glow {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(3, 199, 90, 0.12) 0%, rgba(255,255,255,0) 70%);
+            top: 10%;
+            left: 20%;
+            border-radius: 50%;
+            filter: blur(40px);
+            animation: pulseGlow 10s infinite alternate ease-in-out;
+            pointer-events: none;
+        }
+
+        @keyframes pulseGlow {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(80px, 40px) scale(1.15); }
+        }
+
+        /* 자바스크립트로 대량 업로드될 스파클 파티클 컨테이너 */
+        .particle-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .sparkle-dot {
+            position: absolute;
+            background-color: rgba(3, 199, 90, 0.4);
+            border-radius: 50%;
+            animation: riseUp 6s infinite linear;
+        }
+
+        @keyframes riseUp {
+            0% { transform: translateY(110vh) scale(0); opacity: 0; }
+            50% { opacity: 0.8; }
+            100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+        }
+
+        .hero-center {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 800px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--point-green);
+            background-color: rgba(3, 199, 90, 0.08);
+            padding: 6px 16px;
+            border-radius: 30px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(3, 199, 90, 0.15);
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.2;
+            color: var(--text-main);
+            margin-bottom: 24px;
+        }
+
+        .hero-typing-area {
+            min-height: 36px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-dynamic-text {
+            font-size: 1.4rem;
+            font-weight: 500;
+            color: var(--text-sub);
+            border-right: 3px solid var(--point-green);
+            padding-right: 8px;
+            white-space: nowrap;
+            animation: blinkCursor 0.7s infinite step-end;
+        }
+
+        @keyframes blinkCursor {
+            from, to { border-color: transparent }
+            50% { border-color: var(--point-green); }
+        }
+
+        /* 하단 유도 스크롤 마커 */
+        .scroll-down-marker {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--text-muted);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .indicator-track {
+            width: 2px;
+            height: 45px;
+            background-color: var(--border-subtle);
+            position: relative;
+            overflow: hidden;
+            border-radius: 1px;
+        }
+
+        .indicator-track::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 40%;
+            background-color: var(--point-green);
+            animation: dropAnim 2s infinite cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes dropAnim {
+            0% { top: -40%; }
+            100% { top: 100%; }
+        }
+
+        /* ==========================================================================
+           5. MAIN CONTENT LAYOUT (네이버 블로그 형태의 2단 그리드 본문 레이아웃)
+           ========================================================================== */
+        .blog-body-container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 80px 24px;
+            display: grid;
+            grid-template-columns: 280px 1fr; /* 좌측 고정 프로필 위젯 / 우측 포스트 피드 */
+            gap: 40px;
+            align-items: flex-start;
+        }
+
+        /* ==========================================================================
+           6. STICKY SIDEBAR (좌측 네이버 블로그형 고정 프로필 위젯)
+           ========================================================================== */
+        .blog-sidebar {
+            position: sticky;
+            top: 115px; /* 헤더 여백 고려 */
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .widget-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 28px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .profile-widget {
+            text-align: center;
+        }
+
+        .avatar-box {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background-color: var(--point-green-light);
+            border: 1px solid rgba(3, 199, 90, 0.2);
+            margin: 0 auto 16px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+        }
+
+        .profile-widget h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .profile-widget .username {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .blog-intro-text {
+            font-size: 0.88rem;
+            color: var(--text-sub);
+            line-height: 1.6;
+            background-color: var(--bg-main);
+            padding: 12px;
+            border-radius: 8px;
+            text-align: left;
+            border-left: 3px solid var(--point-green);
+        }
+
+        .neighbor-btn {
+            display: block;
+            width: 100%;
+            padding: 10px 0;
+            margin-top: 20px;
+            background-color: var(--point-green);
+            color: var(--bg-card);
+            font-size: 0.85rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: var(--transition-main);
+        }
+
+        .neighbor-btn:hover {
+            background-color: var(--point-green-dark);
+        }
+
+        /* 카테고리 메뉴 위젯 */
+        .category-widget h4 {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-bottom: 14px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .category-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .category-list li a {
+            font-size: 0.9rem;
+            color: var(--text-sub);
+            display: flex;
+            justify-content: space-between;
+            transition: var(--transition-main);
+        }
+
+        .category-list li a:hover {
+            color: var(--point-green);
+            padding-left: 4px;
+        }
+
+        /* ==========================================================================
+           7. MAIN POST FEED (우측 고급형 블로그 포스트 카드 모듈군)
+           ========================================================================== */
+        .blog-feed-area {
+            display: flex;
+            flex-direction: column;
+            gap: 48px;
+        }
+
+        /* 개별 포스트 섹션 카드 구성 */
+        .feed-post-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 48px;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition-main);
+            position: relative;
+        }
+
+        .feed-post-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--border-accent);
+            box-shadow: var(--shadow-hover);
+        }
+
+        /* 포스트 전용 메타 정보 디자인 */
+        .post-meta-line {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 18px;
+        }
+
+        .post-category-tag {
+            color: var(--point-green);
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .post-title {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 28px;
+            line-height: 1.3;
+        }
+
+        /* ==========================================================================
+           8. COMPONENT CONTENT STYLES (섹션별 내부 특화 UI 구조)
+           ========================================================================== */
+        
+        /* 01. About Me 내 세부 카드 */
+        .about-inner-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .info-box-node {
+            background-color: var(--bg-main);
+            border-radius: 10px;
+            padding: 24px;
+            border: 1px solid var(--border-subtle);
+        }
+
+        .info-box-node h4 {
+            font-size: 0.85rem;
+            color: var(--point-green);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .info-box-node p {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        /* 02. My Skills 내 프로그레스 구조 */
+        .skills-container {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .skill-row {
+            width: 100%;
+        }
+
+        .skill-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+            font-weight: 700;
+        }
+
+        .skill-gauge-track {
+            width: 100%;
+            height: 6px;
+            background-color: var(--bg-main);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--border-subtle);
+        }
+
+        .skill-gauge-fill {
+            height: 100%;
+            background-color: var(--point-green);
+            width: 0%; /* JS 진입 제어 전 초기 세팅 */
+            border-radius: 10px;
+            transition: width 1.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* 03. My Favorites 내 이모지 블록리스트 */
+        .favorites-flex-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .fav-mini-card {
+            background-color: var(--bg-main);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 32px 20px;
+            text-align: center;
+            transition: var(--transition-main);
+        }
+
+        .fav-mini-card:hover {
+            background-color: var(--point-green-light);
+            border-color: var(--point-green);
+            transform: scale(1.03);
+        }
+
+        .fav-emoji {
+            font-size: 2.2rem;
+            margin-bottom: 12px;
+            display: inline-block;
+            transition: transform 0.4s ease;
+        }
+
+        .fav-mini-card:hover .fav-emoji {
+            transform: rotate(-10deg) scale(1.15);
+        }
+
+        .fav-mini-card h5 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .fav-mini-card p {
+            font-size: 0.85rem;
+            color: var(--text-sub);
+        }
+
+        /* 04. My Dream 타임라인 서사형 구조 */
+        .dream-split-panel {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 32px;
+        }
+
+        .dream-banner-text {
+            font-size: 1.5rem;
+            font-weight: 800;
+            line-height: 1.4;
+            color: var(--text-main);
+            border-left: 4px solid var(--point-green);
+            padding-left: 18px;
+        }
+
+        .dream-timeline-flow {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+            border-left: 1px dashed var(--text-muted);
+            padding-left: 24px;
+        }
+
+        .timeline-node {
+            position: relative;
+        }
+
+        .timeline-node::before {
+            content: '';
+            position: absolute;
+            left: -29.5px;
+            top: 6px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: var(--point-green);
+            box-shadow: 0 0 0 4px var(--bg-card);
+        }
+
+        .node-head {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .node-body {
+            font-size: 0.88rem;
+            color: var(--text-sub);
+        }
+
+        /* 05. Quote 구절 카드 컴포넌트 */
+        .quote-center-card {
+            background: linear-gradient(to right, #FFFFFF, var(--point-green-light));
+            border-radius: 16px;
+            padding: 40px;
+            text-align: center;
+            border: 1px dashed var(--point-green);
+        }
+
+        .quote-quote {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 12px;
+        }
+
+        .quote-sub {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            letter-spacing: 0.1em;
+        }
+
+        /* ==========================================================================
+           9. FOOTER (하단 정보 표시부)
+           ========================================================================== */
+        .blog-footer {
+            border-top: 1px solid var(--border-subtle);
+            padding: 40px 0;
+            text-align: center;
+            background-color: var(--bg-card);
+            margin-top: 80px;
+        }
+
+        .blog-footer p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* ==========================================================================
+           10. SCROLL REVEAL STRUCTURE (스크롤 애니메이션용 모듈)
+           ========================================================================== */
+        .reveal-element {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal-element.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ==========================================================================
+           11. RESPONSIVE DESIGN (모바일 및 태블릿 대응 미디어 쿼리)
+           ========================================================================== */
+        @media (max-width: 992px) {
+            .blog-body-container {
+                grid-template-columns: 1fr; /* 1단 구성으로 다단 해제 */
+                gap: 32px;
+            }
+            .blog-sidebar {
+                position: static; /* 모바일 환경 상단 배치 유도 */
+            }
+        }
+
+        @media (max-width: 768px) {
+            .blog-header {
+                padding: 0 24px;
+            }
+            .blog-menu {
+                display: none; /* 모바일 헤더 복잡도 제거 분기 */
+            }
+            .hero-title {
+                font-size: 2.6rem;
+            }
+            .hero-dynamic-text {
+                font-size: 1.1rem;
+            }
+            .feed-post-card {
+                padding: 32px 20px;
+            }
+            .about-inner-grid {
+                grid-template-columns: 1fr;
+            }
+            .favorites-flex-grid {
+                grid-template-columns: 1fr;
+            }
+            .dream-split-panel {
+                grid-template-columns: 1fr;
+            }
+            .post-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="blog-header" id="header">
+        <div class="blog-logo" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+            <span>N</span> Blog Portfolio
+        </div>
+        <nav class="blog-menu">
+            <ul>
+                <li><a href="#about" class="menu-anchor">소개</a></li>
+                <li><a href="#skills" class="menu-anchor">역량</a></li>
+                <li><a href="#favorites" class="menu-anchor">취향</a></li>
+                <li><a href="#dream" class="menu-anchor">비전</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="hero" class="hero-section">
+        <div class="hero-light-glow"></div>
+        <div class="particle-layer" id="particleBox"></div>
+        
+        <div class="hero-center">
+            <span class="hero-badge">YUN HYOBIN ARCHIVE</span>
+            <h1 class="hero-title">윤효빈</h1>
+            <div class="hero-typing-area">
+                <span class="hero-dynamic-text" id="typewriter"></span>
+            </div>
+        </div>
+
+        <div class="scroll-down-marker">
+            <span>Scroll Down</span>
+            <div class="indicator-track"></div>
+        </div>
+    </section>
+
+    <div class="blog-body-container">
+        
+        <aside class="blog-sidebar">
+            <div class="widget-card profile-widget">
+                <div class="avatar-box">☀️</div>
+                <h3>윤효빈</h3>
+                <span class="username">@hyobin_log</span>
+                <p class="blog-intro-text">
+                    현재에 최선을 다해서 살아가자.<br>
+                    밝은 에너지를 전파하는 계획형 인재의 디지털 기록 보관소입니다.
+                </p>
+                <button class="neighbor-btn" onclick="alert('서로이웃 신청이 완료되었습니다! (시뮬레이션)')">+ 이웃맺기</button>
+            </div>
+
+            <div class="widget-card category-widget">
+                <h4>카테고리</h4>
+                <ul class="category-list">
+                    <li><a href="#about">Profile Overview <span>(1)</span></a></li>
+                    <li><a href="#skills">My Competency <span>(1)</span></a></li>
+                    <li><a href="#favorites">Taste & Hobby <span>(1)</span></a></li>
+                    <li><a href="#dream">Future Vision <span>(1)</span></a></li>
+                </ul>
+            </div>
+        </aside>
+
+        <main class="blog-feed-area">
+            
+            <article id="about" class="feed-post-card reveal-element">
+                <div class="post-meta-line">
+                    <span class="post-category-tag">Profile Overview</span>
+                    <span>•</span>
+                    <span>2026. 06. 11</span>
+                </div>
+                <h2 class="post-title">안녕하세요, 오늘의 가치를 축적하는 윤효빈입니다.</h2>
+                
+                <div class="about-inner-grid">
+                    <div class="info-box-node">
+                        <h4>슬로건</h4>
+                        <p>현재에 최선을 다해서 살아가자</p>
+                    </div>
+                    <div class="info-box-node">
+                        <h4>나의 무드</h4>
+                        <p>주변을 환히 밝히는 밝은 분위기</p>
+                    </div>
+                    <div class="info-box-node">
+                        <h4>주요 취미</h4>
+                        <p>다양한 장르의 드라마 및 영화 시청</p>
+                    </div>
+                    <div class="info-box-node">
+                        <h4>핵심 강점</h4>
+                        <p>현실을 직시하고 체계적 계획세우기</p>
+                    </div>
+                </div>
+            </article>
+
+            <article id="skills" class="feed-post-card reveal-element">
+                <div class="post-meta-line">
+                    <span class="post-category-tag">My Competency</span>
+                    <span>•</span>
+                    <span>2026. 06. 11</span>
+                </div>
+                <h2 class="post-title">정확한 로드맵 설계를 위한 저만의 내재화된 무기들</h2>
+                
+                <div class="skills-container">
+                    <div class="skill-row">
+                        <div class="skill-meta">
+                            <span>철저한 계획 및 타임 프레이밍 (계획세우기)</span>
+                            <span>95%</span>
+                        </div>
+                        <div class="skill-gauge-track">
+                            <div class="skill-gauge-fill" data-progress="95%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-row">
+                        <div class="skill-meta">
+                            <span>미디어 트렌드 읽기 & 피드백 분석</span>
+                            <span>88%</span>
+                        </div>
+                        <div class="skill-gauge-track">
+                            <div class="skill-gauge-fill" data-progress="88%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-row">
+                        <div class="skill-meta">
+                            <span>현실적인 당면 과제 타개 스킬</span>
+                            <span>90%</span>
+                        </div>
+                        <div class="skill-gauge-track">
+                            <div class="skill-gauge-fill" data-progress="90%"></div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <article id="favorites" class="feed-post-card reveal-element">
+                <div class="post-meta-line">
+                    <span class="post-category-tag">Taste & Hobby</span>
+                    <span>•</span>
+                    <span>2026. 06. 11</span>
+                </div>
+                <h2 class="post-title">바쁜 일상 속, 저에게 영감과 활력을 불어넣는 취향 조각들</h2>
+                
+                <div class="favorites-flex-grid">
+                    <div class="fav-mini-card">
+                        <span class="fav-emoji">🎬</span>
+                        <h5>미디어 시청</h5>
+                        <p>드라마와 영화를 보며 입체적인 감정을 연구합니다.</p>
+                    </div>
+                    <div class="fav-mini-card">
+                        <span class="fav-emoji">📊</span>
+                        <h5>플래너 작성</h5>
+                        <p>계획을 시각적으로 구현하고 완성할 때 쾌감을 얻습니다.</p>
+                    </div>
+                    <div class="fav-mini-card">
+                        <span class="fav-emoji">✨</span>
+                        <h5>밝은 에너지</h5>
+                        <p>주변 사람들과 밝은 대화를 가득 나누는 시간을 아낍니다.</p>
+                    </div>
+                </div>
+            </article>
+
+            <article id="dream" class="feed-post-card reveal-element">
+                <div class="post-meta-line">
+                    <span class="post-category-tag">Future Vision</span>
+                    <span>•</span>
+                    <span>2026. 06. 11</span>
+                </div>
+                <h2 class="post-title">상상을 현실로 치환하는 앞으로의 이정표와 마일스톤</h2>
+                
+                <div class="dream-split-panel">
+                    <p class="dream-banner-text">
+                        지나간 후회나 오지 않은 막연한 미래 대신, 오늘의 한 걸음을 쌓아 목표를 이뤄냅니다.
+                    </p>
+                    <div class="dream-timeline-flow">
+                        <div class="timeline-node">
+                            <div class="node-head">세부 계획을 동반한 미지의 세계 여행가기</div>
+                            <div class="node-body">구체적으로 수립한 동선을 바탕으로 새로운 세상의 문화와 시각 요소를 탐닉하려 합니다.</div>
+                        </div>
+                        <div class="timeline-node">
+                            <div class="node-head">현재의 가치를 증명하는 단단한 리더</div>
+                            <div class="node-body">매일에 집중하는 성실함을 바탕으로 많은 사람들에게 건강한 자극을 공유하고 싶습니다.</div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="feed-post-card reveal-element">
+                <div class="quote-center-card">
+                    <p class="quote-quote">"현재에 최선을 다해서 살아가자"</p>
+                    <span class="quote-sub">YUN HYOBIN EXCLUSIVE DIARY</span>
+                </div>
+            </article>
+
+        </main>
+    </div>
+
+    <footer class="blog-footer">
+        <p>Made with AI & My Imagination</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // 1. 헤더 스크롤 다운 상호작용 액션
+            const header = document.getElementById('header');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 40) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+
+            // 2. 히어로 파티클(스파클) 무한 업로드 빌더 엔진
+            const particleBox = document.getElementById('particleBox');
+            const particleAmt = 15;
+
+            for (let i = 0; i < particleAmt; i++) {
+                const dot = document.createElement('div');
+                dot.classList.add('sparkle-dot');
+                
+                // 불규칙 가변 형태 적용을 위한 매직 넘버 난수 추출
+                const size = Math.random() * 8 + 4;
+                const initLeft = Math.random() * 100;
+                const delay = Math.random() * 6;
+                const duration = Math.random() * 4 + 5;
+
+                dot.style.width = `${size}px`;
+                dot.style.height = `${size}px`;
+                dot.style.left = `${initLeft}%`;
+                dot.style.animationDelay = `${delay}s`;
+                dot.style.animationDuration = `${duration}s`;
+
+                particleBox.appendChild(dot);
+            }
+
+            // 3. 타이핑 효과 제어부 모듈
+            const typewriter = document.getElementById('typewriter');
+            const strings = ["현재에 최선을 다해서 살아가자", "밝은 성격의 현실주의자", "윤효빈의 블로그 포트폴리오 웹앱"];
+            let stringIdx = 0;
+            let charIdx = 0;
+            let isDeleting = false;
+
+            function runTypewriter() {
+                const targetStr = strings[stringIdx];
+
+                if (isDeleting) {
+                    typewriter.textContent = targetStr.substring(0, charIdx - 1);
+                    charIdx--;
+                } else {
+                    typewriter.textContent = targetStr.substring(0, charIdx + 1);
+                    charIdx++;
+                }
+
+                let speed = isDeleting ? 40 : 100;
+
+                if (!isDeleting && charIdx === targetStr.length) {
+                    speed = 2000; // 문장 완성 후 유지 시간
+                    isDeleting = true;
+                } else if (isDeleting && charIdx === 0) {
+                    isDeleting = false;
+                    stringIdx = (stringIdx + 1) % strings.length;
+                    speed = 400; // 지우기 완료 후 다음 시작 시간
+                }
+
+                setTimeout(runTypewriter, speed);
+            }
+            setTimeout(runTypewriter, 800);
+
+            // 4. 스크롤 인터랙션 엔진 (Intersection Observer)
+            const revealElements = document.querySelectorAll('.reveal-element');
+            const targetSections = document.querySelectorAll('article[id]');
+            const menuAnchors = document.querySelectorAll('.menu-anchor');
+
+            const observerSettings = {
+                root: null,
+                threshold: 0.15,
+                rootMargin: "0px"
+            };
+
+            const pageObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    // 화면 인지 시 노드 페이드업 Reveal 처리
+                    if (entry.isIntersecting && entry.target.classList.contains('reveal-element')) {
+                        entry.target.classList.add('active');
+
+                        // 스킬바가 활성화되는 순간 게이지 바 차오름 연출 연동
+                        if (entry.target.id === 'skills') {
+                            const gauges = entry.target.querySelectorAll('.skill-gauge-fill');
+                            gauges.forEach(gauge => {
+                                gauge.style.width = gauge.getAttribute('data-progress');
+                            });
+                        }
+                    }
+
+                    // 스크롤 동기화형 메뉴 하이라이터 인덱싱 연동
+                    if (entry.isIntersecting && entry.target.hasAttribute('id')) {
+                        const currentId = entry.target.getAttribute('id');
+                        menuAnchors.forEach(anchor => {
+                            anchor.classList.remove('active');
+                            if (anchor.getAttribute('href') === `#${currentId}`) {
+                                anchor.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }, observerSettings);
+
+            // 관측 대상 바인딩 위임 등록
+            revealElements.forEach(el => pageObserver.observe(el));
+            targetSections.forEach(sec => pageObserver.observe(sec));
+        });
+    </script>
+</body>
+</html>
